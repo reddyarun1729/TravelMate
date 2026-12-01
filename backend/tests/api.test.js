@@ -79,6 +79,21 @@ test('GET /api/health returns 200 ok', async () => {
   assert.equal(res.body.service, 'TravelMate API');
 });
 
+test('CORS preflight OPTIONS allows Vercel frontend origin', async () => {
+  const app = createApp();
+  const res = await invokeApp(app, {
+    method: 'OPTIONS',
+    url: '/api/auth/register',
+    headers: {
+      Origin: 'https://travel-mate-rust.vercel.app',
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'Content-Type,Authorization',
+    },
+  });
+  assert.equal(res.status, 204);
+  assert.equal(res.headers['access-control-allow-origin'], 'https://travel-mate-rust.vercel.app');
+});
+
 test('Protected route rejects missing Bearer token with 401', async () => {
   const app = createApp();
   const res = await invokeApp(app, { method: 'GET', url: '/api/trips' });

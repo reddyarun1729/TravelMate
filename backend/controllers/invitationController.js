@@ -78,7 +78,8 @@ export async function createInvitation(req, res, next) {
       }
     }
 
-    const inviteUrl = `${env.clientUrl.replace(/\/$/, '')}/invite/${invitation.token}`;
+    const primaryClientUrl = env.clientUrl.split(',')[0].trim().replace(/\/$/, '');
+    const inviteUrl = `${primaryClientUrl}/invite/${invitation.token}`;
     return res.status(201).json({ invitation, inviteUrl });
   } catch (err) {
     return next(err);
